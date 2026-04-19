@@ -1,0 +1,51 @@
+.table-wrapper {
+  padding: 16px;
+}
+
+.vknowledge-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 14px;
+
+  th, td {
+    border: 1px solid #ddd;
+    padding: 8px 12px;
+    text-align: left;
+  }
+
+  th {
+    background-color: #f5f5f5;
+    font-weight: 600;
+  }
+
+  tr:nth-child(even) {
+    background-color: #fafafa;
+  }
+
+  tr:hover {
+    background-color: #f1f7ff;
+  }
+}
+
+.empty {
+  text-align: center;
+  padding: 16px;
+  color: #888;
+}
+
+/* status màu */
+.status {
+  font-weight: 600;
+}
+
+.status.NEW {
+  color: gray;
+}
+
+.status.PROCESSING {
+  color: orange;
+}
+
+.status.DONE {
+  color: green;
+}

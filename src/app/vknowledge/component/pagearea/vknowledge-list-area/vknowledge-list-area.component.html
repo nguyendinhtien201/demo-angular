@@ -1,0 +1,31 @@
+<div class="table-wrapper">
+  <table class="vknowledge-table">
+    <thead>
+      <tr>
+        <th>ID</th>
+        <th>Name</th>
+        <th>Status</th>
+        <th>Created Date</th>
+      </tr>
+    </thead>
+
+    <tbody>
+      <tr *ngIf="data.length === 0">
+        <td colspan="4" class="empty">
+          No data available
+        </td>
+      </tr>
+
+      <tr *ngFor="let item of data">
+        <td>{{ item.id }}</td>
+        <td>{{ item.name }}</td>
+        <td>
+          <span class="status" [ngClass]="item.status">
+            {{ item.status }}
+          </span>
+        </td>
+        <td>{{ item.createdDate | date: 'dd/MM/yyyy' }}</td>
+      </tr>
+    </tbody>
+  </table>
+</div>

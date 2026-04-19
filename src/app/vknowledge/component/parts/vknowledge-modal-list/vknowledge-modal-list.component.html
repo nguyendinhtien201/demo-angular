@@ -1,0 +1,45 @@
+<div class="modal-overlay">
+    <div class="modal-container">
+
+        <div class="title-modal">
+            <h2>Chọn bản ghi</h2>
+        </div>
+
+        <div class="table-wrapper">
+            <table class="vknowledge-table">
+                <thead>
+                    <tr>
+                        <th>
+                            <input type="checkbox" (change)="onSelectAll($event)" />
+                        </th>
+                        <th>ID</th>
+                        <th>Name</th>
+                        <th>Status</th>
+                        <th>Created Date</th>
+                    </tr>
+                </thead>
+
+                <tbody>
+                    <tr *ngFor="let item of data" (click)="onRowClick(item)">
+                        <td>
+                            <input type="checkbox" [checked]="item.selected"
+                                (click)="onSelect(item); $event.stopPropagation()" />
+                        </td>
+                        <td>{{ item.id }}</td>
+                        <td>{{ item.name }}</td>
+                        <td>
+                            <span class="status" [ngClass]="item.status">
+                                {{ item.status }}
+                            </span>
+                        </td>
+                        <td>{{ item.createdDate | date: 'dd/MM/yyyy' }}</td>
+                    </tr>
+                </tbody>
+            </table>
+            <div class="modal-footer">
+                <button (click)="onSave()">Save</button>
+                <button (click)="onClose()">Close</button>
+            </div>
+        </div>
+    </div>
+</div>
